@@ -1,0 +1,52 @@
+{
+  "name": "office-after-dark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A realtime multiplayer party game for offices. Every phone holds different evidence.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "npm run build && npm run serve",
+    "serve": "node --disable-warning=ExperimentalWarning dist/server/index.js",
+    "dev": "vite build --ssr server/index.ts && concurrently -k -n server,client \"npm run serve\" \"vite\"",
+    "build": "vite build && vite build --ssr server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:browser": "npm run build && node tests/browser/play.mjs",
+    "test:load": "npm run build && node tests/load/tournament.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/big-shoulders": "^6.0.2",
+    "@fontsource-variable/martian-mono": "^6.0.2",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.78.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
