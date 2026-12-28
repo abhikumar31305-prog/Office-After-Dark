@@ -1,0 +1,30 @@
+# Render Blueprint for Office After Dark
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: office-after-dark
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    numInstances: 1
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run serve
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_PATH
+        value: data/office.db
+      - key: PUBLIC_URL
+        sync: false
+    # Optional: to preserve rooms across restarts/redeploys on a paid plan,
+    # change `plan: starter`, set DATABASE_PATH to `/data/office.db`, and uncomment:
+    # disk:
+    #   name: office-data
+    #   mountPath: /data
+    #   sizeGB: 1
